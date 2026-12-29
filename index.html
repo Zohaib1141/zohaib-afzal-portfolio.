@@ -92,18 +92,50 @@ function closeLightbox(){lightbox.classList.remove('open');lightboxImage.removeA
 window.addEventListener('pageshow',()=>closeLightbox());$('#lightboxClose').addEventListener('click',closeLightbox);lightbox.addEventListener('click',e=>{if(e.target===lightbox)closeLightbox()});document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeLightbox();$('#chatPanel').classList.remove('open')}});
 const panel=$('#chatPanel'),chatBody=$('#chatBody'),input=$('#chatInput');$('#chatLaunch').onclick=()=>{panel.classList.add('open');input.focus()};$('#chatClose').onclick=()=>panel.classList.remove('open');
 const answers=[
-{keys:['about','who is','introduce','tell me about','zohaib'],a:'Zohaib Afzal is a professional based in Gujranwala, Pakistan. He currently works as a GTM Coordinator at Naubahar Bottling Company and has experience in operations, reporting, Advanced Level Excel, digital marketing and graphic design.'},
-{keys:['skill','excel','expertise','technical'],a:'His featured skills include Advanced Level Excel, data analysis and reporting, dashboard development, web design, web development, graphic design, digital marketing support and exploring AI productivity tools.'},
-{keys:['experience','career','job','company','work history','people nexus','naubahar'],a:'Zohaib is a GTM Coordinator at Naubahar Bottling Company (PepsiCo) (People Nexus), from 2025–Present. Previous roles include KPO at Six B Chaudhary Brothers (2024–2025), Digital Marketer at Technic Mentors Software House (2023–2024), part-time Graphic Designer at LIS Academy (2023–Present), and Order Booker at Arfa Food (2022–2023).'},
-{keys:['education','study','school','college'],a:'Zohaib completed Intermediate at Elite College, Gujranwala (BISE Gujranwala) and Matriculation at KT Model School, Gujranwala (BISE Gujranwala).'},
-{keys:['project','hiring','portal','recruitment'],a:'The portfolio features Zohaib’s HR Hiring & Recruitment Portal project, including applications, messages, users, roles and workflow, form builder, regional uploads and activity tracking. The project is represented with an illustrative portal preview; no applicant personal information is displayed.'},
-{keys:['certificate','certification','course','ai fundamentals','prompt'],a:'The Certificates & Learning section has space for actual MS Office and Graphic Designing certificates. AI Fundamentals, Prompt Engineering, Web Development Basics and Data Analytics are listed as learning topics, not claimed as completed certificates.'},
-{keys:['service','offer','hire','provide','freelance'],a:'Services featured include Advanced Excel reporting, dashboard development, website design, web development, graphic design and AI productivity support.'},
-{keys:['dashboard','data analysis','report'],a:'Zohaib works with business reporting, data organization and dashboard development. The portfolio includes a visual dashboard preview to illustrate this type of work.'},
-{keys:['graphic','design','poster','branding'],a:'Zohaib has part-time graphic design experience at LIS Academy (2023–Present), creating promotional content, posters and social media posts.'},
-{keys:['contact','email','phone','whatsapp','reach'],a:'You can contact Zohaib by email at zohaibafzal5447@gmail.com or phone/WhatsApp at +92 302 6212879. He is based in Gujranwala, Pakistan.'},
-{keys:['cv','resume','download'],a:'You can download Zohaib’s CV using the Download CV button in the navigation or About section.'}
-];function reply(q){const s=q.toLowerCase();const found=answers.find(x=>x.keys.some(k=>s.includes(k)));return found?found.a:'I can answer questions about Zohaib’s profile, skills, experience, projects, education, certificates and learning topics, services or contact details. For anything more specific, contact him at zohaibafzal5447@gmail.com.'}function addBubble(t,who){const d=document.createElement('div');d.className='bubble '+who;d.textContent=t;chatBody.appendChild(d);chatBody.scrollTop=chatBody.scrollHeight}function ask(q){if(!q.trim())return;addBubble(q,'user');setTimeout(()=>addBubble(reply(q),'bot'),180)}$('#chatForm').addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim();if(q){ask(q);input.value=''}});document.querySelectorAll('.quick-questions button').forEach(b=>b.addEventListener('click',()=>ask(b.dataset.q)));
+{keys:['about','who is','introduce','tell me about','zohaib','profile','kon hai','apny bary','apne bare'],a:'Zohaib Afzal is a professional based in Gujranwala, Pakistan. He works as a GTM Coordinator at Naubahar Bottling Company and has experience in operations, reporting, Advanced Level Excel, data analysis, digital marketing support, graphic design and web-related projects.'},
+{keys:['skill','excel','expertise','technical','formula','pivot','vlookup','dashboard','reporting'],a:'Zohaib’s key skills include Advanced Level Excel, data analysis, business reporting, dashboard development, operations coordination, web design, web development, graphic design and digital marketing support.'},
+{keys:['experience','career','job','company','work history','people nexus','naubahar','gtm','coordinator','nokri'],a:'Zohaib currently works as a GTM Coordinator at Naubahar Bottling Company (People Nexus). His experience also includes KPO at Six B Chaudhary Brothers, Digital Marketing at Technic Mentors Software House, part-time Graphic Design at LIS Academy, and Order Booker at Arfa Food. For exact dates and details, see the Experience section of this portfolio.'},
+{keys:['education','study','school','college','qualification','matric','intermediate'],a:'Zohaib completed Intermediate at Elite College, Gujranwala (BISE Gujranwala) and Matriculation at KT Model School, Gujranwala (BISE Gujranwala).'},
+{keys:['project','projects','portfolio','my work','kaam','software','banaya','banya','banae','banaye'],a:'Zohaib’s portfolio showcases several kinds of work: an HR Hiring & Recruitment Portal, a MediPro Pharmacy POS prototype, business dashboards and reporting, website design/development, and graphic design/branding. Open the Projects section to view each project and its demo.'},
+{keys:['hiring','hr portal','recruitment','candidate','application','vacancy','approval','workflow','hiring portal demo'],a:'The HR Hiring & Recruitment Portal is a recruitment workflow project. Its demo lets visitors explore sample applications, dashboard metrics, search and filters, messages, users, roles and approval workflow, plus a sample candidate form preview. It uses sample data only; it is not connected to a live database and does not save submissions.'},
+{keys:['pharmacy','medipro','pos','medical store','medicine','billing','inventory','stock','sale','sales','return'],a:'MediPro Pharmacy POS is a pharmacy-management prototype. Visitors can explore its available screens and sample workflows for point-of-sale billing, inventory, products, sales, returns, purchases and reports. It is a portfolio demo with sample data, not a live pharmacy system; do not enter real customer or patient information.'},
+{keys:['demo','try','test','check','use','live demo','demo button','demo ha','demo hai','kaise demo','kahan demo','demo kaha'],a:'Yes. Both software projects have demo buttons in the My Projects section: “Try HR Portal Demo” and “Try Pharmacy Demo”. Open the Projects section, choose a project and click its demo button. The demos are for exploration with sample data only; no account or database is required, and real information should not be entered.'},
+{keys:['website','web design','web development','site','frontend','html','css','javascript'],a:'Zohaib is developing skills and portfolio work in website design and web development, with a focus on modern layouts, responsive interfaces and practical business websites. Website-related previews are available in the Projects section.'},
+{keys:['certificate','certification','course','ai fundamentals','prompt','ms office','graphic designing'],a:'The Skills & Learning section describes Zohaib’s learning areas, including MS Office, Graphic Designing, AI fundamentals, prompt engineering, web development basics and data analytics. Please distinguish learning topics from formally awarded certificates; only verified certificates should be represented as completed credentials.'},
+{keys:['service','offer','hire','provide','freelance','work for me'],a:'Zohaib can support work involving Advanced Excel reporting, data organization, dashboard development, website design and development, graphic design, promotional content and digital productivity support. Contact him to discuss a specific requirement.'},
+{keys:['graphic','design','poster','branding','canva','social media'],a:'Zohaib has part-time graphic design experience at LIS Academy, creating promotional content, posters and social media posts. The portfolio includes design and branding examples.'},
+{keys:['contact','email','phone','whatsapp','reach','rabta'],a:'You can contact Zohaib by email at zohaibafzal5447@gmail.com or phone/WhatsApp at +92 302 6212879. He is based in Gujranwala, Pakistan.'},
+{keys:['cv','resume','download'],a:'You can download Zohaib’s CV using the Download CV button in the portfolio navigation.'}
+];
+function normalizeQuestion(q){
+ return q.toLowerCase().replace(/[^\w\s]/g,' ').replace(/\s+/g,' ').trim();
+}
+function reply(q){
+ const s=normalizeQuestion(q);
+ const romanMap=[
+  [/(demo|try|test|check).*(hai|ha|kahan|kaise|kidhar|kya)/,'demo'],
+  [/(kaun|kon|kis).*(project|software|website)/,'project'],
+  [/(apny|apne|aap).*(bary|bare|baray|about)/,'about'],
+  [/(kya|kia).*(banaya|banya|banai|banaye|bany)/,'project'],
+  [/(kaam|kam).*(kya|kia|karte|krte)/,'experience']
+ ];
+ for(const [pattern,key] of romanMap){if(pattern.test(s)){const hit=answers.find(x=>x.keys.includes(key));if(hit)return hit.a;}}
+ let best=null,bestScore=0;
+ for(const item of answers){
+  let score=0;
+  for(const key of item.keys){
+   const k=normalizeQuestion(key);
+   if(s.includes(k)) score+=Math.max(2,k.split(' ').length);
+  }
+  if(score>bestScore){bestScore=score;best=item;}
+ }
+ if(best && bestScore>0)return best.a;
+ return 'I’m Zohaib’s Portfolio Assistant. I can explain his profile, current GTM Coordinator role at Naubahar Bottling Company (People Nexus), work experience, Advanced Level Excel skills, education, design and web skills, and his HR Hiring Portal and MediPro Pharmacy POS projects. You can ask me in English or Roman Urdu—for example: “Zohaib ne kaun se software banaye?”, “HR Portal demo mein kya kar sakte hain?” or “Pharmacy demo kahan milega?”. For anything not shown in this portfolio, please contact Zohaib at zohaibafzal5447@gmail.com.';
+}
+function addBubble(t,who){const d=document.createElement('div');d.className='bubble '+who;d.textContent=t;chatBody.appendChild(d);chatBody.scrollTop=chatBody.scrollHeight}
+function ask(q){if(!q.trim())return;addBubble(q,'user');setTimeout(()=>addBubble(reply(q),'bot'),180)}
+$('#chatForm').addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim();if(q){ask(q);input.value=''}});document.querySelectorAll('.quick-questions button').forEach(b=>b.addEventListener('click',()=>ask(b.dataset.q)));
+.forEach(b=>b.addEventListener('click',()=>ask(b.dataset.q)));
 </script>
 </body></html>
 <style>
