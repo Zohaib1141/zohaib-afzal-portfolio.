@@ -135,7 +135,6 @@ function reply(q){
 function addBubble(t,who){const d=document.createElement('div');d.className='bubble '+who;d.textContent=t;chatBody.appendChild(d);chatBody.scrollTop=chatBody.scrollHeight}
 function ask(q){if(!q.trim())return;addBubble(q,'user');setTimeout(()=>addBubble(reply(q),'bot'),180)}
 $('#chatForm').addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim();if(q){ask(q);input.value=''}});document.querySelectorAll('.quick-questions button').forEach(b=>b.addEventListener('click',()=>ask(b.dataset.q)));
-.forEach(b=>b.addEventListener('click',()=>ask(b.dataset.q)));
 </script>
 </body></html>
 <style>
