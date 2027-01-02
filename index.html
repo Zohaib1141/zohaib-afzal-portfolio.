@@ -56,16 +56,237 @@ body:before{opacity:.12;background-size:68px 68px}
 @media(max-width:680px){.section{padding:62px 0}.project.featured{grid-column:auto}.project.featured .project-media{aspect-ratio:16/9}.project.featured .project-body{display:block}.project.featured .project-foot{margin-left:0}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 </style>
+<style>
+
+/* V12 interactive showcase: lightweight, responsive and accessible */
+.reading-progress{position:fixed;top:0;left:0;width:0;height:3px;background:linear-gradient(90deg,#4f91ff,#53e4e1);z-index:100;box-shadow:0 0 12px #53e4e155}
+.explorer-shell{border:1px solid var(--line);border-radius:26px;background:linear-gradient(145deg,#10213beF,#0a1428f5);overflow:hidden;box-shadow:0 20px 60px #0003}
+.explorer-tabs{display:flex;gap:8px;flex-wrap:wrap;padding:17px;border-bottom:1px solid var(--line);background:#ffffff05}
+.explorer-tab{border:1px solid transparent;background:transparent;color:#aebed7;padding:10px 14px;border-radius:10px;font-size:11px;font-weight:800;cursor:pointer;transition:background .18s ease,color .18s ease,border-color .18s ease}
+.explorer-tab:hover{color:var(--cyan);border-color:#53e4e144}
+.explorer-tab.active{background:linear-gradient(110deg,#4c8fff26,#52e2df20);border-color:#53e4e155;color:#eafaff}
+.explorer-content{display:grid;grid-template-columns:70px 1.2fr .8fr;gap:24px;align-items:center;padding:30px}
+.explorer-symbol{width:58px;height:58px;display:grid;place-items:center;border-radius:18px;background:linear-gradient(145deg,#244e84,#174d5b);color:var(--cyan);font:800 28px Manrope;box-shadow:0 10px 30px #0003}
+.explorer-label{font-size:9px;letter-spacing:2px;color:var(--cyan);font-weight:900}
+.explorer-copy h3{font-size:clamp(20px,2.5vw,28px);margin:9px 0}
+.explorer-copy p{color:var(--muted);font-size:13px;max-width:560px;margin:0}
+.explorer-tags{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0 20px}
+.explorer-tags span{border:1px solid var(--line);background:#ffffff08;color:#cbd9ef;border-radius:30px;padding:6px 10px;font-size:10px;font-weight:700}
+.explorer-side{min-width:0}
+.mini-window{border:1px solid #6a9bd844;background:linear-gradient(145deg,#0a1324,#142641);border-radius:15px;padding:15px;box-shadow:0 15px 35px #0003}
+.mini-window-top{display:flex;align-items:center;gap:5px;border-bottom:1px solid var(--line);padding-bottom:12px;color:#8ea6c8;font-size:8px;font-weight:900;letter-spacing:1px}
+.mini-window-top i{width:6px;height:6px;border-radius:50%;background:#55e1dc66}
+.mini-window-top span{margin-left:auto}
+.mini-lines{display:grid;gap:9px;padding:17px 2px}
+.mini-lines b{font-size:10px;color:#dbe8fa;font-weight:700}
+.mini-lines span{height:5px;border-radius:8px;background:linear-gradient(90deg,#4f91ff,#53e4e1);opacity:.75}
+.mini-lines span:nth-of-type(1){width:88%}.mini-lines span:nth-of-type(2){width:68%}
+.mini-foot{border-top:1px solid var(--line);padding-top:12px;display:flex;justify-content:space-between;gap:8px;font-size:9px}
+.mini-foot span{color:#91a6c3;letter-spacing:1px}.mini-foot strong{color:var(--cyan)}
+.explorer-note{font-size:9px;color:#8297b7;text-align:center;margin:9px 0 0}
+.back-top{position:fixed;right:22px;bottom:22px;width:42px;height:42px;border:1px solid #53e4e155;border-radius:13px;background:#10213eef;color:var(--cyan);font-size:20px;font-weight:800;cursor:pointer;z-index:45;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .2s ease,transform .2s ease}
+.back-top.visible{opacity:1;transform:translateY(0);pointer-events:auto}
+@media(max-width:760px){.explorer-content{grid-template-columns:1fr;gap:15px;padding:21px}.explorer-symbol{width:48px;height:48px}.explorer-side{max-width:460px}.explorer-tabs{gap:5px;padding:12px}.explorer-tab{padding:9px 10px;font-size:10px}.back-top{right:13px;bottom:14px}}
+@media(prefers-reduced-motion:reduce){.explorer-tab,.back-top{transition:none}}
+
+</style>
+<style>
+
+/* V13 special audience path selector */
+.path-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.path-card{position:relative;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-height:220px;padding:22px;border:1px solid var(--line);border-radius:19px;background:linear-gradient(145deg,#13243d,#0b172b);color:#e9f2ff;cursor:pointer;transition:border-color .18s ease,transform .18s ease,background .18s ease;overflow:hidden}
+.path-card:after{content:"";position:absolute;width:110px;height:110px;border-radius:50%;right:-54px;top:-54px;background:#53e4e10c;pointer-events:none}
+.path-card:hover{transform:translateY(-3px);border-color:#53e4e177}
+.path-card.active{border-color:#53e4e1a6;background:linear-gradient(145deg,#18375a,#10243a);box-shadow:0 12px 35px #0002}
+.path-icon{width:39px;height:39px;display:grid;place-items:center;border-radius:12px;background:#53e4e117;color:var(--cyan);font-size:21px}
+.path-eyebrow{font-size:9px;letter-spacing:1.7px;font-weight:900;color:var(--cyan);margin-top:7px}
+.path-card strong{font-size:16px;line-height:1.35;max-width:240px}
+.path-card small{font-size:11px;color:var(--muted);line-height:1.5}
+.path-arrow{margin-top:auto;padding-top:12px;font-size:10px;font-weight:900;color:#d5e9ff}
+.path-result{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:18px;margin-top:15px;padding:22px;border:1px solid #53e4e144;border-radius:18px;background:linear-gradient(100deg,#10243b,#0d1b30);box-shadow:0 15px 45px #0002}
+.path-result-mark{width:45px;height:45px;display:grid;place-items:center;border-radius:14px;background:#53e4e118;color:var(--cyan);font-weight:900;font-size:13px}
+.path-result-label{font-size:9px;letter-spacing:1.6px;color:var(--cyan);font-weight:900}
+.path-result h3{font-size:17px;margin:5px 0}
+.path-result p{font-size:11px;color:var(--muted);margin:0;max-width:620px}
+.path-result .btn{white-space:nowrap}
+@media(max-width:760px){.path-grid{grid-template-columns:1fr}.path-card{min-height:170px}.path-result{grid-template-columns:42px 1fr;gap:12px;padding:17px}.path-result-mark{width:38px;height:38px}.path-result .btn{grid-column:2;justify-self:start}}
+@media(prefers-reduced-motion:reduce){.path-card{transition:none}}
+
+</style>
+<style>
+
+/* V14 guided portfolio tour */
+.tour-trigger{cursor:pointer;border:1px solid #53e4e155;background:#53e4e10c;color:#dffcff}
+.tour-trigger:hover{border-color:#53e4e1;background:#53e4e119}
+.tour-overlay{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;padding:20px;background:#030916d9;backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s ease}
+.tour-overlay.open{opacity:1;visibility:visible}
+.tour-dialog{position:relative;width:min(100%,510px);padding:28px;border:1px solid #58dfe45c;border-radius:23px;background:linear-gradient(145deg,#142943,#091426);box-shadow:0 28px 90px #0009;color:#eef6ff;transform:translateY(10px);transition:transform .2s ease}
+.tour-overlay.open .tour-dialog{transform:translateY(0)}
+.tour-close{position:absolute;right:17px;top:14px;width:34px;height:34px;border:1px solid #ffffff22;border-radius:11px;background:#ffffff0a;color:#eaf6ff;font-size:22px;cursor:pointer}
+.tour-topline{display:flex;justify-content:space-between;gap:10px;padding-right:42px;color:#9fb6d4;font-size:9px;font-weight:900;letter-spacing:1.5px}
+.tour-progress{height:4px;margin:17px 0 25px;border-radius:8px;background:#ffffff13;overflow:hidden}
+.tour-progress span{display:block;width:20%;height:100%;border-radius:8px;background:linear-gradient(90deg,#4f91ff,#53e4e1);transition:width .2s ease}
+.tour-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:#53e4e116;color:var(--cyan);font-size:24px}
+.tour-kicker{margin-top:20px;color:var(--cyan);font-size:9px;letter-spacing:2px;font-weight:900}
+.tour-dialog h2{font-size:clamp(22px,4vw,30px);line-height:1.2;margin:8px 0 10px}
+.tour-dialog p{font-size:13px;line-height:1.7;color:#b3c3d9;min-height:66px;margin:0}
+.tour-footer{display:flex;justify-content:space-between;gap:10px;margin-top:24px}
+.tour-footer button{cursor:pointer}
+.tour-footer button:disabled{opacity:.4;cursor:not-allowed}
+.tour-skip{display:block;margin:16px auto 0;border:0;background:transparent;color:#91a7c4;font-size:10px;cursor:pointer}
+@media(max-width:600px){.tour-dialog{padding:22px}.tour-footer .btn{padding:11px 13px;font-size:11px}.tour-trigger{margin-top:3px}}
+@media(prefers-reduced-motion:reduce){.tour-overlay,.tour-dialog,.tour-progress span{transition:none}}
+
+</style>
+<style>
+
+/* V15 global recruiter-ready profile presentation */
+.global-intro{display:grid;grid-template-columns:1.35fr .65fr;align-items:center;gap:40px;padding:34px 38px;border:1px solid #74b9df30;border-radius:26px;background:radial-gradient(ellipse at 82% 45%,#25618b36,transparent 36%),linear-gradient(120deg,#132a49,#0b192d);overflow:hidden;position:relative}
+.global-copy h2{font-size:clamp(30px,4.3vw,49px);margin:12px 0 14px;max-width:700px}
+.global-copy h2 span{background:linear-gradient(100deg,#8eb6ff,#57e5df 70%,#b6a0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.global-copy .sub{max-width:650px;font-size:14px;line-height:1.8}
+.global-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:23px}
+.global-stamp{width:205px;height:205px;justify-self:center;position:relative;display:grid;place-items:center}
+.stamp-ring{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;border:1px solid #6ce7e477;background:radial-gradient(circle,#235078 0,#102642 64%,#0b1b30 65%);box-shadow:0 0 0 12px #53e4e10a,0 0 0 25px #53e4e107,0 20px 50px #0005}
+.stamp-ring span{font:800 54px Manrope;letter-spacing:-5px;background:linear-gradient(130deg,#a8c9ff,#5ce5df);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stamp-caption{position:absolute;bottom:-2px;right:-4px;border:1px solid #63dcd955;border-radius:10px;background:#0c1a2eeF;padding:8px 11px;font-size:8px;line-height:1.45;letter-spacing:1.3px;font-weight:900;color:#cce9f2}
+.stamp-orbit{position:absolute;inset:5px;border:1px dashed #6bdedc55;border-radius:50%;transform:rotate(-25deg)}
+.stamp-orbit.orbit-b{inset:20px;transform:rotate(42deg);border-color:#8cb4ff44}
+.global-pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:15px}
+.global-pillar{position:relative;padding:20px 18px 19px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#122541,#0b1729);min-height:190px;transition:transform .2s ease,border-color .2s ease}
+.global-pillar:hover{transform:translateY(-4px);border-color:#63dcd966}
+.pillar-no{position:absolute;right:16px;top:14px;color:#7188a8;font-size:9px;font-weight:900;letter-spacing:1px}
+.pillar-icon{width:37px;height:37px;display:grid;place-items:center;border-radius:11px;background:#53e4e116;color:var(--cyan);font-size:20px}
+.global-pillar h3{font-size:15px;letter-spacing:-.3px;margin:13px 0 6px}
+.global-pillar p{font-size:10px;line-height:1.65;color:var(--muted);margin:0}
+.global-note{display:flex;align-items:center;gap:10px;margin-top:16px;color:#9eb1cb;font-size:10px}
+.global-note-dot{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#62ddd5;box-shadow:0 0 12px #62ddd5}
+@media(max-width:850px){.global-intro{grid-template-columns:1fr .45fr;padding:27px}.global-stamp{transform:scale(.85)}.global-pillars{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.global-intro{grid-template-columns:1fr;padding:23px}.global-stamp{width:160px;height:160px;transform:none;margin:6px auto 0}.stamp-ring{width:120px;height:120px}.stamp-ring span{font-size:44px}.global-pillars{grid-template-columns:1fr 1fr}.global-pillar{padding:16px 13px;min-height:180px}.global-copy h2{font-size:31px}}
+@media(max-width:390px){.global-pillars{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.global-pillar{transition:none}}
+
+</style>
 </head>
 <body>
+<div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
 <div class="ambient-field" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="orb one"></div><div class="orb two"></div>
 <header class="nav"><div class="wrap navin"><a class="brand" href="#home">ZA<span>.</span> Zohaib Afzal</a><nav class="links" id="navlinks"><a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#certificates">Skills & Learning</a><a href="#projects">Projects</a><a href="#services">Services</a><a href="#contact">Contact</a></nav><div class="nav-actions"><a class="btn secondary" href="assets/Zohaib-Afzal-CV.pdf" download>↓ Download CV</a><button class="menu" id="menu" aria-label="Open navigation">☰</button></div></div></header>
 <main>
-<section class="hero" id="home"><div class="wrap hero-grid"><div class="hero-copy"><div class="eyebrow"><i class="dot"></i> Open to professional opportunities</div><h1>Zohaib <span>Afzal</span></h1><div class="typed" id="typed">GTM Coordinator · Web Developer · Data & Reporting</div><p class="lead">I bring together business operations, data reporting and creative digital skills to build clear, useful and modern solutions.</p><div class="actions"><a class="btn primary" href="#projects">Explore My Work ↗</a><a class="btn secondary" href="#contact">Let's Connect</a></div><div class="socials"><a href="mailto:zohaibafzal5447@gmail.com" aria-label="Email">✉</a><a href="https://wa.me/923026212879" target="_blank" rel="noopener" aria-label="WhatsApp">◉</a><a href="#projects" aria-label="Projects">⌘</a></div></div><div class="portrait-wrap"><div class="portrait-halo"></div><div class="portrait-frame"><img src="assets/zohaib-profile.webp" alt="Zohaib Afzal profile photo"></div><div class="float-tag"><strong>GTM Coordinator</strong>Naubahar Bottling Company</div></div></div></section>
+<section class="hero" id="home"><div class="wrap hero-grid"><div class="hero-copy"><div class="eyebrow"><i class="dot"></i> Open to professional opportunities</div><h1>Zohaib <span>Afzal</span></h1><div class="typed" id="typed">GTM Coordinator · Web Developer · Data & Reporting</div><p class="lead">I bring together business operations, data reporting and creative digital skills to build clear, useful and modern solutions.</p><div class="actions"><a class="btn primary" href="#projects">Explore My Work ↗</a><a class="btn secondary" href="#contact">Let's Connect</a><button class="btn tour-trigger" id="startPortfolioTour" type="button">✦ Take a 30-sec Tour</button></div><div class="socials"><a href="mailto:zohaibafzal5447@gmail.com" aria-label="Email">✉</a><a href="https://wa.me/923026212879" target="_blank" rel="noopener" aria-label="WhatsApp">◉</a><a href="#projects" aria-label="Projects">⌘</a></div></div><div class="portrait-wrap"><div class="portrait-halo"></div><div class="portrait-frame"><img src="assets/zohaib-profile.webp" alt="Zohaib Afzal profile photo"></div><div class="float-tag"><strong>GTM Coordinator</strong>Naubahar Bottling Company</div></div></div></section>
 <div class="ticker"><div class="ticker-track"><span>Advanced Level Excel</span> ✦ Data Reporting ✦ <span>Web Design & Development</span> ✦ Dashboard Development ✦ <span>Graphic Design</span> ✦ AI Tools & Learning ✦ <span>Advanced Level Excel</span> ✦ Data Reporting ✦ <span>Web Design & Development</span> ✦ Dashboard Development ✦ <span>Graphic Design</span> ✦ AI Tools & Learning ✦</div></div>
 <section class="section" id="about"><div class="wrap"><div class="section-head reveal"><div class="kicker">A little about me</div><h2>Business mindset. Digital creativity.</h2><p class="sub">A professional profile built around coordination, reporting and practical digital solutions.</p></div><div class="about-grid"><div class="about-copy reveal"><p>I'm Zohaib Afzal, a Gujranwala-based professional currently working as a GTM Coordinator at Naubahar Bottling Company. My experience includes go-to-market coordination, operational reporting, data management, digital marketing and graphic design.</p><p>Alongside my professional role, I develop skills in website design, web development and AI tools. I enjoy turning complex information into clear reports, useful dashboards and polished digital experiences.</p><p>My focus is on accuracy, continuous learning, creative problem-solving and delivering work that is practical for teams and businesses.</p><div class="actions"><a class="btn primary" href="assets/Zohaib-Afzal-CV.pdf" download>Download My CV ↓</a></div></div><div class="info-card reveal delay-1"><div class="info-row"><span>Current Role</span><b>GTM Coordinator</b></div><div class="info-row"><span>Organization</span><b>Naubahar Bottling Company</b></div><div class="info-row"><span>Location</span><b>Gujranwala, Pakistan</b></div><div class="info-row"><span>Core Strength</span><b>Advanced Level Excel</b></div><div class="info-row"><span>Digital Focus</span><b>Web & Graphic Design</b></div><div class="info-row"><span>Languages</span><b>Urdu · English</b></div></div></div></div></section>
 <section class="section" id="skills"><div class="wrap"><div class="section-head reveal"><div class="kicker">What I work with</div><h2>Skills & Expertise</h2><p class="sub">A mix of operational, analytical and creative capabilities.</p></div><div class="skills"><article class="card skill reveal"><div class="ico">▦</div><h3>Advanced Level Excel</h3><p>Business reporting, data organization, analysis and professional reporting workbooks.</p><small>DATA & REPORTING</small></article><article class="card skill reveal delay-1"><div class="ico">▥</div><h3>Dashboard Development</h3><p>Clear visual summaries, KPI views and performance tracking dashboards.</p><small>BUSINESS INTELLIGENCE</small></article><article class="card skill reveal delay-2"><div class="ico">〈/〉</div><h3>Web Design & Development</h3><p>Modern, responsive websites with clean layouts and practical interactions.</p><small>WEB & DIGITAL</small></article><article class="card skill reveal"><div class="ico">✧</div><h3>Graphic Design</h3><p>Promotional artwork, posters, social media designs and visual branding.</p><small>CREATIVE DESIGN</small></article><article class="card skill reveal delay-1"><div class="ico">◎</div><h3>Digital Marketing</h3><p>Social media campaign coordination, content planning and performance tracking.</p><small>DIGITAL GROWTH</small></article><article class="card skill reveal delay-2"><div class="ico">✦</div><h3>AI Tools & Productivity</h3><p>Exploring AI fundamentals and practical tools for research, content and workflow support.</p><small>CONTINUOUS LEARNING</small></article></div></div></section>
+
+<section class="section" id="interactive-showcase">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="kicker">Explore in a different way</div>
+      <h2>What would you like to explore?</h2>
+      <p class="sub">Choose an area to see how business coordination, reporting and digital creativity come together in my work.</p>
+    </div>
+    <div class="explorer-shell reveal">
+      <div class="explorer-tabs" role="tablist" aria-label="Portfolio areas">
+        <button class="explorer-tab active" type="button" role="tab" aria-selected="true" data-explore="operations">Business Operations</button>
+        <button class="explorer-tab" type="button" role="tab" aria-selected="false" data-explore="analytics">Excel & Analytics</button>
+        <button class="explorer-tab" type="button" role="tab" aria-selected="false" data-explore="web">Web Projects</button>
+        <button class="explorer-tab" type="button" role="tab" aria-selected="false" data-explore="creative">Creative Design</button>
+      </div>
+      <div class="explorer-content" aria-live="polite">
+        <div class="explorer-symbol" id="explorerSymbol">↗</div>
+        <div class="explorer-copy">
+          <div class="explorer-label" id="explorerLabel">COORDINATION & EXECUTION</div>
+          <h3 id="explorerTitle">Turning daily operations into clear action.</h3>
+          <p id="explorerText">Explore how I support go-to-market coordination, structured reporting and organized operational workflows in my professional role.</p>
+          <div class="explorer-tags" id="explorerTags"><span>GTM Coordination</span><span>Operations</span><span>Reporting</span></div>
+          <a class="btn primary explorer-link" id="explorerLink" href="#experience">Explore experience ↗</a>
+        </div>
+        <div class="explorer-side">
+          <div class="mini-window">
+            <div class="mini-window-top"><i></i><i></i><i></i><span id="miniWindowTitle">WORKFLOW SNAPSHOT</span></div>
+            <div class="mini-lines"><b id="miniLineOne">Organize information</b><span></span><b id="miniLineTwo">Coordinate next steps</b><span></span><b id="miniLineThree">Share clear updates</b></div>
+            <div class="mini-foot"><span>FOCUS</span><strong id="miniFocus">Reliable execution</strong></div>
+          </div>
+          <p class="explorer-note">Select another area to explore more.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="section" id="global-profile">
+  <div class="wrap">
+    <div class="global-intro">
+      <div class="global-copy">
+        <div class="kicker">Professional profile · Global perspective</div>
+        <h2>Reliable coordination.<br><span>Clear insights. Digital thinking.</span></h2>
+        <p class="sub">I bring together go-to-market coordination, business reporting, analytical skills and hands-on digital projects to support organized, practical outcomes.</p>
+        <div class="global-actions">
+          <a class="btn primary" href="#contact">Discuss an opportunity ↗</a>
+          <a class="btn secondary" href="#projects">Explore selected work</a>
+        </div>
+      </div>
+      <div class="global-stamp" aria-label="Professional focus">
+        <div class="stamp-ring"><span>ZA</span></div>
+        <div class="stamp-caption">PROFESSIONAL<br>PORTFOLIO</div>
+        <div class="stamp-orbit orbit-a"></div><div class="stamp-orbit orbit-b"></div>
+      </div>
+    </div>
+    <div class="global-pillars">
+      <article class="global-pillar"><span class="pillar-no">01</span><div class="pillar-icon">◎</div><h3>Coordinate</h3><p>Support day-to-day coordination with structure, follow-through and clear communication.</p></article>
+      <article class="global-pillar"><span class="pillar-no">02</span><div class="pillar-icon">▥</div><h3>Analyze</h3><p>Use Advanced Level Excel and reporting concepts to organize information and surface insights.</p></article>
+      <article class="global-pillar"><span class="pillar-no">03</span><div class="pillar-icon">⌘</div><h3>Create</h3><p>Build and explore practical digital experiences through web development and visual design.</p></article>
+      <article class="global-pillar"><span class="pillar-no">04</span><div class="pillar-icon">↗</div><h3>Improve</h3><p>Stay curious, learn new tools and look for thoughtful ways to make workflows clearer.</p></article>
+    </div>
+    <div class="global-note"><span class="global-note-dot"></span><span>Explore the experience, skills and project demos below to see the work behind this profile.</span></div>
+  </div>
+</section>
+
+<section class="section" id="choose-your-path">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="kicker">A portfolio that meets your needs</div>
+      <h2>Let’s make your next step easier.</h2>
+      <p class="sub">Choose what you are looking for and discover the most relevant part of my work.</p>
+    </div>
+    <div class="path-grid">
+      <button class="path-card active" type="button" data-path="recruiter" aria-pressed="true">
+        <span class="path-icon">◎</span>
+        <span class="path-eyebrow">FOR RECRUITERS</span>
+        <strong>Explore my professional profile</strong>
+        <small>Experience, education and practical skills.</small>
+        <span class="path-arrow">Explore profile ↗</span>
+      </button>
+      <button class="path-card" type="button" data-path="business" aria-pressed="false">
+        <span class="path-icon">▦</span>
+        <span class="path-eyebrow">FOR BUSINESSES</span>
+        <strong>See how I can support your work</strong>
+        <small>Reporting, dashboards and digital solutions.</small>
+        <span class="path-arrow">Explore capabilities ↗</span>
+      </button>
+      <button class="path-card" type="button" data-path="creative" aria-pressed="false">
+        <span class="path-icon">✳</span>
+        <span class="path-eyebrow">FOR CREATIVES</span>
+        <strong>Discover design and web projects</strong>
+        <small>Visual design, websites and interactive demos.</small>
+        <span class="path-arrow">Explore projects ↗</span>
+      </button>
+    </div>
+    <div class="path-result" id="pathResult" aria-live="polite">
+      <div class="path-result-mark">01</div>
+      <div class="path-result-copy">
+        <span class="path-result-label" id="pathLabel">YOUR PROFESSIONAL SNAPSHOT</span>
+        <h3 id="pathTitle">A practical mix of coordination and digital skills.</h3>
+        <p id="pathText">Review my GTM Coordinator experience, education and Advanced Level Excel skills to understand my professional background.</p>
+      </div>
+      <a class="btn primary" id="pathAction" href="#experience">View experience ↗</a>
+    </div>
+  </div>
+</section>
+
 <section class="section" id="experience"><div class="wrap"><div class="section-head reveal"><div class="kicker">Career journey</div><h2>Work Experience</h2><p class="sub">Professional roles and practical experience.</p></div><div class="timeline"><article class="job reveal"><div class="date">2025 – Present</div><div><h3>GTM Coordinator</h3><div class="company">Naubahar Bottling Company (PepsiCo) <em>(People Nexus)</em></div><p>Coordinate go-to-market operations and distribution planning; prepare and maintain attendance, operational and performance reports; support sales operations with organized data records and reporting workflows.</p></div></article><article class="job reveal"><div class="date">2024 – 2025</div><div><h3>KPO</h3><div class="company">Six B Chaudhary Brothers</div><p>Maintained daily operational data and records, performed data verification and cleaning, and coordinated with teams to resolve data discrepancies.</p></div></article><article class="job reveal"><div class="date">2023 – 2024</div><div><h3>Digital Marketer</h3><div class="company">Technic Mentors Software House</div><p>Managed social media campaigns, digital advertisements and content scheduling; monitored engagement and prepared campaign performance reports.</p></div></article><article class="job reveal"><div class="date">2023 – Present</div><div><h3>Graphic Designer (Part-Time)</h3><div class="company">LIS Academy</div><p>Designed promotional content, posters and social media creatives for academy communication and branding.</p></div></article><article class="job reveal"><div class="date">2022 – 2023</div><div><h3>Order Booker</h3><div class="company">Arfa Food</div><p>Maintained customer order records and worked toward monthly sales targets.</p></div></article></div></div></section>
 <section class="section" id="education"><div class="wrap"><div class="section-head reveal"><div class="kicker">Academic background</div><h2>Education</h2></div><div class="edu-grid"><div class="edu glass reveal"><b>Intermediate</b><span>Elite College, Gujranwala · BISE Gujranwala</span></div><div class="edu glass reveal delay-1"><b>Matriculation</b><span>KT Model School, Gujranwala · BISE Gujranwala</span></div></div></div></section>
 <section class="section" id="certificates"><div class="wrap"><div class="section-head reveal"><div class="kicker">Professional development</div><h2>Skills & AI Learning</h2><p class="sub">A snapshot of professional skills and ongoing digital learning interests.</p></div><div class="certs"><article class="card cert reveal"><div class="cert-top"><div class="cert-icon">▦</div><div><h3>Microsoft Office</h3><p>MS Word · Excel · PowerPoint</p></div></div><span class="cert-status">Core Skill</span><div class="cert-hint">Practical office productivity and document workflows.</div></article><article class="card cert reveal delay-1"><div class="cert-top"><div class="cert-icon">✎</div><div><h3>Graphic Designing</h3><p>Design fundamentals · Creative tools</p></div></div><span class="cert-status">Creative Skill</span><div class="cert-hint">Visual layouts, promotional creatives and design fundamentals.</div></article><article class="card cert reveal delay-2"><div class="cert-top"><div class="cert-icon">✦</div><div><h3>AI Fundamentals</h3><p>Introduction to AI concepts and tools</p></div></div><span class="cert-status learning">AI Learning</span><div class="cert-hint">Learning about AI tools and practical use cases.</div></article><article class="card cert reveal"><div class="cert-top"><div class="cert-icon">⌘</div><div><h3>Prompt Engineering</h3><p>Writing effective prompts and workflows</p></div></div><span class="cert-status learning">AI Learning</span><div class="cert-hint">Exploring prompt writing and AI-assisted workflows.</div></article><article class="card cert reveal delay-1"><div class="cert-top"><div class="cert-icon">〈/〉</div><div><h3>Web Development Basics</h3><p>HTML · CSS · JavaScript fundamentals</p></div></div><span class="cert-status learning">Learning</span><div class="cert-hint">HTML, CSS and JavaScript fundamentals.</div></article><article class="card cert reveal delay-2"><div class="cert-top"><div class="cert-icon">▥</div><div><h3>Data Analytics</h3><p>Reporting · Visualisation · Insights</p></div></div><span class="cert-status learning">Learning</span><div class="cert-hint">Reporting, data visualisation and insight building.</div></article></div></div></section>
@@ -92,28 +313,28 @@ function closeLightbox(){lightbox.classList.remove('open');lightboxImage.removeA
 window.addEventListener('pageshow',()=>closeLightbox());$('#lightboxClose').addEventListener('click',closeLightbox);lightbox.addEventListener('click',e=>{if(e.target===lightbox)closeLightbox()});document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeLightbox();$('#chatPanel').classList.remove('open')}});
 const panel=$('#chatPanel'),chatBody=$('#chatBody'),input=$('#chatInput');$('#chatLaunch').onclick=()=>{panel.classList.add('open');input.focus()};$('#chatClose').onclick=()=>panel.classList.remove('open');
 const answers=[
-{intent:'education',keys:['education','qualification','academic','study','studied','school','college','matric','intermediate','taleem','parhai','parhae','parhai kia','education kia','kia parha','kahan parha'],a:'Zohaib Afzal ki portfolio ke mutabiq unhon ne Intermediate Elite College, Gujranwala (BISE Gujranwala) se aur Matriculation KT Model School, Gujranwala (BISE Gujranwala) se complete ki. Portfolio mein degree years ya marks mention nahi hain.'},
-{intent:'experience',keys:['experience','career','job','company','companies','work history','worked','work','employer','kis company','kon si company','kin companies','kaam kia','naukri','nokri','job ki','work kiya','people nexus','naubahar','techn ic mentors','six b','lis academy','arfa food'],a:'Portfolio mein Zohaib ka work experience ye diya gaya hai:\n• 2025–Present: GTM Coordinator — Naubahar Bottling Company (PepsiCo), People Nexus.\n• 2024–2025: KPO — Six B Chaudhary Brothers.\n• 2023–2024: Digital Marketer — Technic Mentors Software House.\n• 2023–Present: Graphic Designer (Part-Time) — LIS Academy.\n• 2022–2023: Order Booker — Arfa Food.'},
-{intent:'currentjob',keys:['current job','current role','currently work','abhi kahan','abhi kya job','present job','designation','position','post','role','gtm coordinator'],a:'Zohaib abhi Naubahar Bottling Company (PepsiCo) mein GTM Coordinator ke taur par kaam kar rahe hain. Portfolio mein is experience ke saath (People Nexus) bhi mention hai. Duration: 2025–Present.'},
-{intent:'projects',keys:['project','projects','software','website ban','developed','built','created','portfolio work','kaun se software','kon sa software','kya banaya','kia banaya','banaye','banya','banai','banae','website'],a:'Zohaib ke portfolio mein ye projects aur work showcase kiye gaye hain:\n• HR Hiring & Recruitment Portal — vacancies, candidate applications, region/unit selection aur approval workflow.\n• MediPro Pharmacy POS — pharmacy dashboard, inventory, billing, returns, purchases aur reports ka prototype.\n• Business Analytics Dashboard — KPI, regional comparison aur sales/performance reporting ka visual concept.\n• Website Design & Development — responsive website concept.\n• Graphic Design & Branding — promotional aur branding creatives.'},
-{intent:'hrdemo',keys:['hr portal','hiring portal','recruitment portal','hr demo','hiring demo','candidate application','approval workflow'],a:'HR Hiring & Recruitment Portal demo mein visitor sample dashboard, applications, search/filter, messages, users, roles/workflow aur candidate form preview explore kar sakta hai. Ye sample-data showcase hai; live database se connected nahi aur form submissions permanently save nahi hotin. My Projects section mein “Try HR Portal Demo” button use karein.'},
-{intent:'pharmacydemo',keys:['pharmacy','medipro','pharmacy pos','medical store','medicine software','pharmacy demo','pos demo','billing demo'],a:'MediPro Pharmacy POS ek pharmacy-management prototype hai. Is mein visitor dashboard, sample products/inventory, POS billing, sales, returns, purchases, suppliers aur reports explore kar sakta hai. Ye portfolio demo hai, live pharmacy database nahi. My Projects section mein “Try Pharmacy Demo” button click karein; real customer/patient data enter na karein.'},
-{intent:'demo',keys:['demo','try demo','test demo','demo kahan','demo kaha','demo kaise','demo kesy','demo use','demo check','demo button'],a:'Dono software demos portfolio ke My Projects section mein hain: “Try HR Portal Demo” aur “Try Pharmacy Demo”. Kisi account ya database ki zaroorat nahi; demos sample data ke liye hain aur real information enter nahi karni.'},
-{intent:'skills',keys:['skill','skills','expertise','excel','advanced level excel','technical skill','graphic designing','graphic design','web development','web design','data analysis','dashboard','reporting','digital marketing','ai tools'],a:'Zohaib ki portfolio mein listed skills hain: Advanced Level Excel, Dashboard Development, Data Reporting & Analysis, Web Design & Development, Graphic Design, Digital Marketing aur AI Tools & Productivity.'},
-{intent:'education',keys:['matriculation','matric','intermediate','elite college','kt model'],a:'Zohaib ne Intermediate Elite College, Gujranwala (BISE Gujranwala) se aur Matriculation KT Model School, Gujranwala (BISE Gujranwala) se ki.'},
-{intent:'certificates',keys:['certificate','certificates','certification','course','courses','ms office','microsoft office','ai fundamentals','prompt engineering','learning'],a:'Portfolio ke Skills & Learning section mein Microsoft Office (MS Word, Excel, PowerPoint), Graphic Designing, AI Fundamentals, Prompt Engineering, Web Development Basics aur Data Analytics listed hain. In mein kuch items skills hain aur kuch learning topics; portfolio in sab ko formally awarded certificates claim nahi karta.'},
-{intent:'about',keys:['about','who is','introduce','tell me about','profile','kon hai','kaun hai','zohaib afzal'],a:'Zohaib Afzal Gujranwala, Pakistan se hain. Woh Naubahar Bottling Company mein GTM Coordinator hain. Unka professional background operations coordination, reporting, Advanced Level Excel, data analysis, digital marketing aur graphic design par mushtamil hai. Woh web design aur development ke projects bhi showcase karte hain.'},
-{intent:'services',keys:['service','services','hire','freelance','offer','what can he do','kis kaam','kaam karwa','provide'],a:'Portfolio ke mutabiq Zohaib Advanced Excel & Reporting, Dashboard Development, Website Design, Web Development, Graphic Design aur AI Productivity Support mein madad offer kar sakte hain.'},
+{intent:'education',keys:['education','qualification','academic','study','studied','school','college','matric','intermediate','taleem','parhai','parhae','parhai kia','education kia','kia parha','kahan parha'],a:'According to Zohaib’s portfolio, he completed Intermediate at Elite College, Gujranwala (BISE Gujranwala), and Matriculation at KT Model School, Gujranwala (BISE Gujranwala). The portfolio does not list his marks or completion years.'},
+{intent:'experience',keys:['experience','career','job','company','companies','work history','worked','work','employer','kis company','kon si company','kin companies','kaam kia','naukri','nokri','job ki','work kiya','people nexus','naubahar','techn ic mentors','six b','lis academy','arfa food'],a:'Zohaib’s portfolio lists the following experience:\n• 2025–Present: GTM Coordinator — Naubahar Bottling Company (PepsiCo), with People Nexus noted in brackets.\n• 2024–2025: KPO — Six B Chaudhary Brothers.\n• 2023–2024: Digital Marketer — Technic Mentors Software House.\n• 2023–Present: Graphic Designer (Part-Time) — LIS Academy.\n• 2022–2023: Order Booker — Arfa Food.'},
+{intent:'currentjob',keys:['current job','current role','currently work','abhi kahan','abhi kya job','present job','designation','position','post','role','gtm coordinator'],a:'Zohaib currently works as a GTM Coordinator at Naubahar Bottling Company (PepsiCo). His portfolio notes People Nexus alongside this experience. Duration: 2025–Present.'},
+{intent:'projects',keys:['project','projects','software','website ban','developed','built','created','portfolio work','kaun se software','kon sa software','kya banaya','kia banaya','banaye','banya','banai','banae','website'],a:'Zohaib’s portfolio showcases these projects and work areas:\n• HR Hiring & Recruitment Portal — vacancies, candidate applications, region/unit selection and approval workflows.\n• MediPro Pharmacy POS — a prototype covering pharmacy dashboard, inventory, billing, returns, purchases and reports.\n• Business Analytics Dashboard — a visual concept for KPIs, regional comparisons and sales/performance reporting.\n• Website Design & Development — responsive website concepts.\n• Graphic Design & Branding — promotional and branding creatives.'},
+{intent:'hrdemo',keys:['hr portal','hiring portal','recruitment portal','hr demo','hiring demo','candidate application','approval workflow'],a:'The HR Hiring & Recruitment Portal demo lets visitors explore a sample dashboard, applications, search and filters, messages, users, roles/workflow and candidate-form preview. It uses sample data only; it is not connected to a live database and submissions are not permanently saved. Use the “Try HR Portal Demo” button in the My Projects section.'},
+{intent:'pharmacydemo',keys:['pharmacy','medipro','pharmacy pos','medical store','medicine software','pharmacy demo','pos demo','billing demo'],a:'MediPro Pharmacy POS is a pharmacy-management prototype. Visitors can explore its dashboard, sample products and inventory, POS billing, sales, returns, purchases, suppliers and reports. It is a portfolio demo, not a live pharmacy database. Use the “Try Pharmacy Demo” button in My Projects. Do not enter real customer or patient information.'},
+{intent:'demo',keys:['demo','try demo','test demo','demo kahan','demo kaha','demo kaise','demo kesy','demo use','demo check','demo button'],a:'Both software demos are available in the My Projects section: “Try HR Portal Demo” and “Try Pharmacy Demo”. No account or database is required. The demos use sample data and do not permanently save information.'},
+{intent:'skills',keys:['skill','skills','expertise','excel','advanced level excel','technical skill','graphic designing','graphic design','web development','web design','data analysis','dashboard','reporting','digital marketing','ai tools'],a:'Zohaib’s listed skills include Advanced Level Excel, dashboard development, data reporting and analysis, web design and development, graphic design, digital marketing, and AI tools and productivity.'},
+{intent:'education',keys:['matriculation','matric','intermediate','elite college','kt model'],a:'According to Zohaib’s portfolio, he completed Intermediate at Elite College, Gujranwala (BISE Gujranwala), and Matriculation at KT Model School, Gujranwala (BISE Gujranwala). The portfolio does not list his marks or completion years.'},
+{intent:'certificates',keys:['certificate','certificates','certification','course','courses','ms office','microsoft office','ai fundamentals','prompt engineering','learning'],a:'The Skills & Learning section of the portfolio lists Microsoft Office (MS Word, Excel and PowerPoint), Graphic Designing, AI Fundamentals, Prompt Engineering, Web Development Basics and Data Analytics. These are presented as skills or learning topics; the portfolio does not claim that each one is a formally awarded certificate.'},
+{intent:'about',keys:['about','who is','introduce','tell me about','profile','kon hai','kaun hai','zohaib afzal'],a:'Zohaib Afzal is based in Gujranwala, Pakistan. He works as a GTM Coordinator at Naubahar Bottling Company. His professional background includes operations coordination, reporting, Advanced Level Excel, data analysis, digital marketing and graphic design. He also showcases web design and development projects.'},
+{intent:'services',keys:['service','services','hire','freelance','offer','what can he do','kis kaam','kaam karwa','provide'],a:'According to his portfolio, Zohaib can support Advanced Excel and Reporting, Dashboard Development, Website Design, Web Development, Graphic Design and AI Productivity.'},
 {intent:'phone',keys:['contact number','phone number','mobile number','whatsapp number','number kya','number kia','number do','phone kya','phone kia','rabta number','call','contact no','whatsapp no','032','0302'],a:'Zohaib’s contact number and WhatsApp: +92 302 6212879. You can call or message him on this number.'},
 {intent:'email',keys:['email address','email id','email kya','email kia','mail address','gmail'],a:'Zohaib’s email address is zohaibafzal5447@gmail.com.'},
 {intent:'location',keys:['location','city','where is he','kahan rehta','kis city','address','based'],a:'Zohaib is based in Gujranwala, Pakistan.'},
-{intent:'languages',keys:['language','languages','urdu','english','communication'],a:'The portfolio does not specify Zohaib’s language proficiency in detail. Please contact him directly for confirmation.'},
-{intent:'availability',keys:['available','availability','hire','job opportunity','open to work','freelance'],a:'Zohaib’s portfolio welcomes professional opportunities and relevant project inquiries. Please contact him by email or WhatsApp to confirm his availability and timeline.'},
+{intent:'languages',keys:['language','languages','urdu','english','communication'],a:'The portfolio does not provide detailed information about Zohaib’s language proficiency. Please contact him directly for confirmation.'},
+{intent:'availability',keys:['available','availability','hire','job opportunity','open to work','freelance'],a:'Zohaib’s portfolio welcomes professional opportunities and project inquiries. Please contact him by email or WhatsApp to confirm his availability and timeline.'},
 {intent:'contact',keys:['contact','reach','rabta','how to contact','contact details'],a:'You can contact Zohaib by phone or WhatsApp at +92 302 6212879, or by email at zohaibafzal5447@gmail.com. He is based in Gujranwala, Pakistan.'},
-{intent:'tools',keys:['tools','software tools','which software','applications','ms office','canva','photoshop','excel tools'],a:'The portfolio highlights Microsoft Office, Advanced Level Excel, graphic design tools, web design and development, and AI productivity learning. Specific software versions are not listed.'},
+{intent:'tools',keys:['tools','software tools','which software','applications','ms office','canva','photoshop','excel tools'],a:'The portfolio highlights Microsoft Office, Advanced Level Excel, graphic design tools, web design and development, and AI productivity learning. It does not list specific software versions.'},
 {intent:'worktasks',keys:['daily work','responsibilities','responsibility','job responsibilities','what does he do','duties','zimmedari'],a:'As a GTM Coordinator, Zohaib works in operations coordination, business reporting, data analysis and dashboard-related tasks. The portfolio does not provide a complete list of his day-to-day responsibilities.'},
 {intent:'phone',keys:['contact number','phone number','mobile number','whatsapp number','number kya','number kia','number do','phone kya','phone kia','rabta number','call','contact no','whatsapp no','0302'],a:'Zohaib’s contact number and WhatsApp: +92 302 6212879. You can call or message him on this number.'},
-{intent:'cv',keys:['cv','resume','download cv'],a:'Zohaib ka CV portfolio ke top navigation ya About section mein “Download CV” button se download kiya ja sakta hai.'}
+{intent:'cv',keys:['cv','resume','download cv'],a:'You can download Zohaib’s CV using the “Download CV” button in the portfolio’s top navigation or About section.'}
 ];
 function normalizeQuestion(q){return q.toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9\u0600-\u06ff\s]/g,' ').replace(/\s+/g,' ').trim()}
 function reply(q){
@@ -143,12 +364,150 @@ function reply(q){
  let best=null,bestScore=0;
  for(const item of answers){let score=0;for(const key of item.keys){const k=normalizeQuestion(key);if(k.length>2 && s.includes(k))score=Math.max(score,k.length)}if(score>bestScore){bestScore=score;best=item}}
  if(best && bestScore>=4)return best.a;
- return 'Is sawal ka jawab Zohaib ke portfolio mein clearly mention nahi hai. Main unki education, work experience, skills, projects, demos aur contact details ke baare mein portfolio ki maloomat share kar sakta hoon. Aap sawal thora specific pooch sakte hain.';
+ return 'That information is not clearly stated in Zohaib’s portfolio. I can help with details about his education, work experience, skills, projects, demos and contact information. Please try asking a more specific question.';
 }
 function addBubble(t,who){const d=document.createElement('div');d.className='bubble '+who;d.textContent=t;chatBody.appendChild(d);chatBody.scrollTop=chatBody.scrollHeight}
 function ask(q){if(!q.trim())return;addBubble(q,'user');setTimeout(()=>addBubble(reply(q),'bot'),180)}
 $('#chatForm').addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim();if(q){ask(q);input.value=''}});document.querySelectorAll('.quick-questions button').forEach(b=>b.addEventListener('click',()=>ask(b.dataset.q)));
 </script>
+<button class="back-top" id="backTop" type="button" aria-label="Back to top">↑</button>
+
+<script>
+(function(){
+  const data = {
+    operations:{
+      symbol:'↗', label:'COORDINATION & EXECUTION',
+      title:'Turning daily operations into clear action.',
+      text:'Explore how I support go-to-market coordination, structured reporting and organized operational workflows in my professional role.',
+      tags:['GTM Coordination','Operations','Reporting'], link:'#experience', linkText:'Explore experience ↗',
+      window:'WORKFLOW SNAPSHOT', lines:['Organize information','Coordinate next steps','Share clear updates'], focus:'Reliable execution'
+    },
+    analytics:{
+      symbol:'▥', label:'DATA, REPORTING & INSIGHTS',
+      title:'Making information easier to understand.',
+      text:'Explore my Advanced Level Excel, reporting and dashboard interests through a visual business analytics concept.',
+      tags:['Advanced Level Excel','Dashboards','Data Analysis'], link:'#projects', linkText:'View dashboard project ↗',
+      window:'ANALYTICS SNAPSHOT', lines:['Structure raw data','Review key patterns','Present useful insights'], focus:'Clear reporting'
+    },
+    web:{
+      symbol:'〈/〉', label:'BUILDING DIGITAL EXPERIENCES',
+      title:'From an idea to an interactive website.',
+      text:'Explore my web design and development projects, including the HR Hiring Portal and MediPro Pharmacy POS demo experiences.',
+      tags:['Web Design','Web Development','Interactive Demos'], link:'#projects', linkText:'Explore web projects ↗',
+      window:'PROJECT SNAPSHOT', lines:['Plan the user journey','Build useful interfaces','Test the experience'], focus:'User-friendly design'
+    },
+    creative:{
+      symbol:'✧', label:'VISUAL STORYTELLING',
+      title:'Design that makes a message memorable.',
+      text:'Explore graphic design and branding work focused on clear communication, promotional visuals and polished presentation.',
+      tags:['Graphic Design','Branding','Digital Content'], link:'#projects', linkText:'View creative work ↗',
+      window:'CREATIVE SNAPSHOT', lines:['Find the visual direction','Create the composition','Polish the final design'], focus:'Visual clarity'
+    }
+  };
+  const tabs = document.querySelectorAll('.explorer-tab');
+  if(tabs.length){
+    tabs.forEach(tab=>tab.addEventListener('click',()=>{
+      const item=data[tab.dataset.explore]; if(!item)return;
+      tabs.forEach(t=>{const active=t===tab;t.classList.toggle('active',active);t.setAttribute('aria-selected',String(active));});
+      const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
+      set('explorerSymbol',item.symbol);set('explorerLabel',item.label);set('explorerTitle',item.title);set('explorerText',item.text);
+      set('miniWindowTitle',item.window);set('miniLineOne',item.lines[0]);set('miniLineTwo',item.lines[1]);set('miniLineThree',item.lines[2]);set('miniFocus',item.focus);
+      const tags=document.getElementById('explorerTags');if(tags)tags.innerHTML=item.tags.map(t=>'<span>'+t+'</span>').join('');
+      const link=document.getElementById('explorerLink');if(link){link.href=item.link;link.textContent=item.linkText;}
+    }));
+  }
+  const progress=document.getElementById('readingProgress'),topButton=document.getElementById('backTop');
+  function updateScroll(){
+    const max=document.documentElement.scrollHeight-window.innerHeight;
+    if(progress)progress.style.width=(max>0?(window.scrollY/max)*100:0)+'%';
+    if(topButton)topButton.classList.toggle('visible',window.scrollY>550);
+  }
+  window.addEventListener('scroll',updateScroll,{passive:true});updateScroll();
+  if(topButton)topButton.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+})();
+</script>
+
+
+<script>
+(function(){
+  const pathData={
+    recruiter:{mark:'01',label:'YOUR PROFESSIONAL SNAPSHOT',title:'A practical mix of coordination and digital skills.',text:'Review my GTM Coordinator experience, education and Advanced Level Excel skills to understand my professional background.',href:'#experience',cta:'View experience ↗'},
+    business:{mark:'02',label:'BUSINESS & OPERATIONS',title:'Organized work, useful reporting and digital support.',text:'Explore how I approach operational coordination, business reporting, Excel-based analysis and dashboard-focused work.',href:'#skills',cta:'Explore capabilities ↗'},
+    creative:{mark:'03',label:'DESIGN & DIGITAL PROJECTS',title:'Ideas shaped into clear digital experiences.',text:'Discover my graphic design work, web development projects, HR Hiring Portal and MediPro Pharmacy POS demo.',href:'#projects',cta:'Explore projects ↗'}
+  };
+  const cards=document.querySelectorAll('.path-card');
+  cards.forEach(card=>card.addEventListener('click',()=>{
+    const d=pathData[card.dataset.path];if(!d)return;
+    cards.forEach(c=>{const active=c===card;c.classList.toggle('active',active);c.setAttribute('aria-pressed',String(active));});
+    const put=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
+    put('pathResultMark',d.mark);put('pathLabel',d.label);put('pathTitle',d.title);put('pathText',d.text);
+    const mark=document.querySelector('.path-result-mark');if(mark)mark.textContent=d.mark;
+    const action=document.getElementById('pathAction');if(action){action.href=d.href;action.textContent=d.cta;}
+  }));
+})();
+</script>
+
+
+<div class="tour-overlay" id="portfolioTour" aria-hidden="true">
+  <div class="tour-dialog" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+    <button class="tour-close" id="closePortfolioTour" type="button" aria-label="Close tour">×</button>
+    <div class="tour-topline"><span>ZA. PORTFOLIO TOUR</span><span id="tourStepCount">01 / 05</span></div>
+    <div class="tour-progress"><span id="tourProgressFill"></span></div>
+    <div class="tour-icon" id="tourIcon">✦</div>
+    <div class="tour-kicker" id="tourKicker">WELCOME</div>
+    <h2 id="tourTitle">A quick look at what I do.</h2>
+    <p id="tourDescription">Take a short guided tour through my professional experience, skills and selected digital projects.</p>
+    <div class="tour-footer">
+      <button class="btn secondary" id="tourPrevious" type="button" disabled>← Back</button>
+      <button class="btn primary" id="tourNext" type="button">Start tour →</button>
+    </div>
+    <button class="tour-skip" id="tourSkip" type="button">Skip tour</button>
+  </div>
+</div>
+
+
+<script>
+(function(){
+  const steps=[
+    {id:'home',icon:'✦',kicker:'WELCOME',title:'A quick look at what I do.',text:'Take a short guided tour through my professional experience, skills and selected digital projects.'},
+    {id:'experience',icon:'↗',kicker:'PROFESSIONAL EXPERIENCE',title:'Business coordination in practice.',text:'See my career journey, including my current GTM Coordinator role at Naubahar Bottling Company and earlier professional experience.'},
+    {id:'skills',icon:'▥',kicker:'SKILLS & EXPERTISE',title:'A blend of analytical and creative skills.',text:'Explore Advanced Level Excel, dashboard development, web design, graphic design and digital productivity skills.'},
+    {id:'projects',icon:'⌘',kicker:'SELECTED PROJECTS',title:'Explore projects and live demos.',text:'Take a closer look at the HR Hiring Portal, MediPro Pharmacy POS demo, dashboard concepts and website design work.'},
+    {id:'contact',icon:'✉',kicker:'LET’S CONNECT',title:'Have an opportunity in mind?',text:'Reach out to discuss a role, collaboration or project. You can contact me by email or WhatsApp.'}
+  ];
+  const overlay=document.getElementById('portfolioTour');
+  const start=document.getElementById('startPortfolioTour');
+  const close=document.getElementById('closePortfolioTour');
+  const next=document.getElementById('tourNext');
+  const prev=document.getElementById('tourPrevious');
+  const skip=document.getElementById('tourSkip');
+  if(!overlay||!start||!close||!next||!prev||!skip)return;
+  let index=0,returnFocus=null;
+  const get=id=>document.getElementById(id);
+  function render(){
+    const s=steps[index];
+    get('tourStepCount').textContent=String(index+1).padStart(2,'0')+' / 05';
+    get('tourProgressFill').style.width=((index+1)/steps.length*100)+'%';
+    get('tourIcon').textContent=s.icon;get('tourKicker').textContent=s.kicker;
+    get('tourTitle').textContent=s.title;get('tourDescription').textContent=s.text;
+    prev.disabled=index===0;
+    next.textContent=index===steps.length-1?'Finish tour ✓':'Next step →';
+  }
+  function open(){returnFocus=document.activeElement;index=0;render();overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';close.focus();}
+  function dismiss(){overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');document.body.style.overflow='';if(returnFocus)returnFocus.focus();}
+  start.addEventListener('click',open);close.addEventListener('click',dismiss);skip.addEventListener('click',dismiss);
+  prev.addEventListener('click',()=>{if(index>0){index--;render();}});
+  next.addEventListener('click',()=>{
+    if(index===steps.length-1){dismiss();return;}
+    index++;render();
+    const target=document.getElementById(steps[index].id);
+    if(target)target.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+  });
+  overlay.addEventListener('click',e=>{if(e.target===overlay)dismiss();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('open'))dismiss();});
+})();
+</script>
+
 </body></html>
 <style>
 /* V5 performance pass: restrained motion, lighter rendering */
